@@ -1,26 +1,106 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-inter);
+  --font-serif: var(--font-playfair);
+  
+  --color-primary: #171717;
+  --color-secondary: #525252;
+  
+  --color-glow-green: rgba(220, 245, 164, 0.4);
+  --color-glow-blue: rgba(194, 216, 255, 0.4);
+  --color-glow-orange: rgba(255, 204, 170, 0.4);
+  
+  --color-bg-base: #fdfdfd;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+:root {
+  background-color: var(--color-bg-base);
+  color: var(--color-primary);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Background glowing orbs */
+.bg-glow-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background-color: var(--color-bg-base);
+}
+
+/* The dot grid pattern */
+.bg-glow-container::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(#e5e5e5 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.5;
+  z-index: 1;
+}
+
+/* The glowing orbs */
+.glow-green {
+  position: absolute;
+  top: 10%;
+  left: -5%;
+  width: 60vw;
+  height: 60vw;
+  background: radial-gradient(circle, var(--color-glow-green) 0%, transparent 60%);
+  border-radius: 50%;
+  filter: blur(80px);
+}
+
+.glow-blue {
+  position: absolute;
+  top: -10%;
+  left: 30%;
+  width: 50vw;
+  height: 50vw;
+  background: radial-gradient(circle, var(--color-glow-blue) 0%, transparent 60%);
+  border-radius: 50%;
+  filter: blur(80px);
+}
+
+.glow-orange {
+  position: absolute;
+  top: 20%;
+  right: -10%;
+  width: 60vw;
+  height: 60vw;
+  background: radial-gradient(circle, var(--color-glow-orange) 0%, transparent 60%);
+  border-radius: 50%;
+  filter: blur(80px);
+}
+
+/* Marquee Animation */
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: scroll 60s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation-play-state: paused;
+  }
 }
