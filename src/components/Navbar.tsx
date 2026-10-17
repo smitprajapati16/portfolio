@@ -56,7 +56,7 @@ export function Navbar() {
       <nav className="hidden md:flex items-center gap-2 text-[13px] font-medium">
         <Link href="/" onClick={() => setActiveHash("")} className={`${getLinkClass("/", "")} flex items-center gap-1.5`}><Home size={16} /> Home</Link>
         <Link href="/#work" onClick={() => setActiveHash("#work")} className={`${getLinkClass("/", "#work")} flex items-center gap-1.5`}><Briefcase size={16} /> Work</Link>
-        <Link href="/about" onClick={() => setActiveHash("")} className={`${getLinkClass("/about", "")} flex items-center gap-1.5`}><User size={16} /> About me</Link>
+        <Link href="/#about" onClick={() => setActiveHash("#about")} className={`${getLinkClass("/", "#about")} flex items-center gap-1.5`}><User size={16} /> About me</Link>
       </nav>
       
       <div className="flex items-center gap-4">
@@ -82,7 +82,7 @@ export function Navbar() {
           <Link href="/#work" onClick={() => { setActiveHash("#work"); setIsMobileMenuOpen(false); }} className={`flex items-center gap-3 text-lg font-medium p-3 rounded-xl ${pathname === "/" && activeHash === "#work" ? "bg-[#edeaff] text-indigo-950" : "text-secondary"}`}>
             <Briefcase size={20} /> Work
           </Link>
-          <Link href="/about" onClick={() => { setActiveHash(""); setIsMobileMenuOpen(false); }} className={`flex items-center gap-3 text-lg font-medium p-3 rounded-xl ${pathname === "/about" ? "bg-[#edeaff] text-indigo-950" : "text-secondary"}`}>
+          <Link href="/#about" onClick={() => { setActiveHash("#about"); setIsMobileMenuOpen(false); }} className={`flex items-center gap-3 text-lg font-medium p-3 rounded-xl ${pathname === "/" && activeHash === "#about" ? "bg-[#edeaff] text-indigo-950" : "text-secondary"}`}>
             <User size={20} /> About me
           </Link>
           

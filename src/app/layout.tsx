@@ -14,8 +14,31 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://smitp.vercel.app"),
   title: "Smit Prajapati | Full Stack Developer",
   description: "Portfolio of Smit Prajapati, a Full Stack Developer building fast, reliable, production-grade software.",
+  openGraph: {
+    title: "Smit Prajapati | Full Stack Developer",
+    description: "Portfolio of Smit Prajapati, a Full Stack Developer building fast, reliable, production-grade software.",
+    url: "https://smitp.vercel.app",
+    siteName: "Smit Prajapati Portfolio",
+    images: [
+      {
+        url: "/about-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Smit Prajapati",
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Smit Prajapati | Full Stack Developer",
+    description: "Portfolio of Smit Prajapati, a Full Stack Developer building fast, reliable, production-grade software.",
+    images: ["/about-image.png"],
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

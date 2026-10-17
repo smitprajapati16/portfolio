@@ -1,6 +1,9 @@
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { Projects } from "@/components/Projects";
+import { About } from "@/components/About";
+import { Skills } from "@/components/Skills";
+import { Experience } from "@/components/Experience";
 import { Cta } from "@/components/Cta";
 import { Footer } from "@/components/Footer";
 
@@ -18,6 +21,11 @@ export default function Home() {
       
       <Hero />
       <Projects />
+      
+      {/* SPA Sections: About me, Skills, Experience placed consecutively after Selected Work */}
+      <About />
+      <Skills />
+      <Experience />
       
       <Cta />
       
