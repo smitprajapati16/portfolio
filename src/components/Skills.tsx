@@ -127,14 +127,14 @@ function SkillCard({ category, index }: { category: typeof skillCategories[0], i
 
 export function Skills() {
   return (
-    <section className="w-full max-w-[90rem] mx-auto px-6 md:px-12 py-24 relative z-10">
+    <section className="w-full max-w-[90rem] mx-auto px-6 md:px-12 py-24 lg:py-12 lg:min-h-screen lg:flex lg:flex-col lg:justify-center relative z-10">
       
-      <div className="flex flex-col lg:flex-row items-start lg:items-end justify-between mb-12 lg:mb-16 gap-6 lg:gap-8">
+      <div className="flex flex-col lg:flex-row items-start lg:items-end justify-between mb-12 lg:mb-[min(4rem,5vh)] gap-6 lg:gap-8">
         <div className="flex flex-col items-start max-w-2xl">
-          <p className="text-[10px] font-mono font-bold tracking-[0.25em] text-secondary/50 uppercase mb-4 lg:mb-6">
+          <p className="text-[10px] font-mono font-bold tracking-[0.25em] text-secondary/50 uppercase mb-4 lg:mb-4">
             CAPABILITIES
           </p>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-medium tracking-tighter text-primary leading-[1.1]">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[clamp(2.5rem,5.5vh,3.75rem)] font-medium tracking-tighter text-primary leading-[1.1]">
             A robust tech stack <br className="hidden sm:block" />
             <span className="font-serif italic text-black/40">engineered for scale.</span>
           </h2>

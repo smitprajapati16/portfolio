@@ -77,7 +77,7 @@ export function Projects() {
         </div>
         
         {/* 3D Carousel Container */}
-        <div className="relative w-full max-w-7xl mx-auto flex items-center justify-center [perspective:2000px] h-[400px] sm:h-[450px] md:h-[490px] lg:h-[520px]">
+        <div className="relative w-full max-w-7xl mx-auto flex items-center justify-center [perspective:2000px] h-[400px] sm:h-[450px] md:h-[490px] lg:h-[min(520px,58vh)]">
           {projects.map((project, idx) => {
             const style = getCardStyle(idx);
             
@@ -100,7 +100,11 @@ export function Projects() {
                       </div>
                       <div className="flex-1 w-full bg-white relative overflow-hidden">
                         {project.image ? (
-                          project.link && project.link !== "#" ? (
+                          project.embedUrl ? (
+                            <Link href={`/case-study/${project.slug}`} className="block w-full h-full cursor-pointer">
+                              <img src={project.image} alt={project.title} className="w-full h-full object-cover object-top" />
+                            </Link>
+                          ) : project.link && project.link !== "#" ? (
                             <a href={project.link} target="_blank" rel="noopener noreferrer" className="block w-full h-full cursor-pointer">
                               <img src={project.image} alt={project.title} className="w-full h-full object-cover object-top" />
                             </a>
@@ -133,7 +137,7 @@ export function Projects() {
                           <span>Case Study</span>
                         </Link>
 
-                        {project.link && project.link !== "#" ? (
+                        {project.embedUrl ? null : project.link && project.link !== "#" ? (
                           <a 
                             href={project.link} 
                             target="_blank" 

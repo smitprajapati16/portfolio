@@ -41,6 +41,7 @@ export interface Project {
   description: string;
   tags: string[];
   link: string;
+  embedUrl?: string;
   image?: string;
   caseStudy: CaseStudy;
 }
@@ -251,6 +252,7 @@ export const projectsData: Project[] = [
     description: "An internal production-ready HRMS designed to centralize employee management, attendance, leave management, HR analytics, document generation, and digital signatures.",
     tags: ["NEXT.JS", "POSTGRESQL", "PRISMA", "NODE.JS"],
     link: "#",
+    image: "/hrms.png",
     caseStudy: {
       organization: "TechnoFuzn Products Pvt. Ltd.",
       projectType: "Internal HR management application",
@@ -442,86 +444,163 @@ export const projectsData: Project[] = [
   {
     slug: "crossing-flow",
     title: "CROSSING FLOW",
-    subtitle: "B2B MARKETING CONSULTING WEBSITE",
+    subtitle: "B2B MARKETING CONSULTING PLATFORM",
     bgColor: "bg-gradient-to-br from-[#0c1626] via-[#102a4e] to-[#0a1220]",
-    description: "A strategic B2B marketing consulting platform structured for diagnostic discovery, qualification, and high-value client conversion.",
-    tags: ["NEXT.JS", "TYPESCRIPT", "TAILWIND CSS", "REACT"],
+    description: "Built end-to-end from frontend to backend to production deployment—a strategic B2B marketing consulting platform structured around diagnostic discovery, 5 growth pillars, and a serverless lead qualification flow.",
+    tags: ["NEXT.JS", "TYPESCRIPT", "TAILWIND CSS", "CLOUDFLARE WORKERS", "RESEND"],
     link: "https://crossingflow.com/",
     image: "/crossingflow.png",
     caseStudy: {
-      projectType: "B2B marketing consulting website/platform",
+      projectType: "End-to-end B2B marketing consulting web platform",
+      platforms: "Web (Static Edge + Serverless Backend)",
       categoryLabel: "B2B MARKETING CONSULTING",
-      statusLabel: "STRATEGIC CONSULTING PLATFORM",
-      overview: "Crossing Flow is positioned as a strategic B2B marketing consulting experience designed to guide prospective clients through diagnostic discovery, help qualify their needs, and create a clearer path toward engaging with the business. The website's content and user journey make the consulting value proposition understandable while helping potential clients find relevant information and take the next step.",
-      problem: "B2B consulting services often require prospective clients to understand the service offering, identify their business needs, and decide whether a consultation is appropriate. A clear website experience can help communicate the value proposition and guide visitors toward the relevant next step.",
+      statusLabel: "PRODUCTION · END-TO-END",
+      overview: "Crossing Flow is a strategic B2B marketing consulting platform built end-to-end—from UI/UX and responsive frontend engineering to serverless backend integration and production deployment. Designed around the proposition 'Before You Spend More. Know What to Fix.', it guides prospective clients through diagnostic discovery, a 3-phase methodology, and 5 core pillars (Strategy, Marketing, Customers, Systems, and Performance) before leading into a structured 'Talk to Us' consultation flow.",
+      problem: "B2B consulting prospects often struggle to diagnose whether growth bottlenecks stem from customer targeting, messaging, channels, or measurement before committing more budget. The platform needed to communicate this diagnostic approach clearly while reliably validating and routing consultation enquiries in production.",
       goals: [
-        "Communicate the business's B2B marketing consulting proposition clearly.",
-        "Organize website content to support discovery of services and offerings.",
-        "Support the intended diagnostic and client qualification journey where implemented.",
-        "Provide a consistent, responsive experience across screen sizes.",
-        "Make it straightforward for interested visitors to contact the business."
+        "Own the entire lifecycle end-to-end: frontend architecture, backend API integration, and production deployment.",
+        "Communicate Crossing Flow's 3-phase diagnostic methodology and 5 strategic pillars clearly.",
+        "Build a fast, responsive, and accessible multi-page Next.js experience (What We Do, How We Work, About, Talk to Us).",
+        "Implement reliable serverless form validation and transactional email delivery.",
+        "Configure SEO metadata, analytics, and edge deployment for high availability."
       ],
       coreFeatures: [
         {
-          title: "Consulting Value Proposition",
-          description: "Presents the business's positioning and services in a clear, structured way so prospective clients can understand the intended value of the offering."
+          title: "Diagnostic Positioning & 3-Phase Framework",
+          description: "Structures the user journey around 'What's happening?', 'What's getting in the way?', and 'What should happen next?' alongside the 5 core pillars: Strategy, Marketing, Customers, Systems, and Performance."
         },
         {
-          title: "Diagnostic Discovery & Qualification",
-          description: "The positioning emphasizes diagnostic discovery and qualification to help prospects identify business needs and next steps."
+          title: "Multi-Page App Router Architecture",
+          description: "Implements dedicated routes for What We Do, How We Work, About, Talk to Us, and legal pages using reusable React components and a consistent design system."
         },
         {
-          title: "Client Conversion Journey",
-          description: "Guides relevant prospects from understanding the offering to taking a conversion-oriented next step."
+          title: "Serverless Backend & Email Delivery",
+          description: "Connects the 'Talk to Us' consultation form to a serverless Cloudflare Workers backend for input validation and transactional email delivery via Resend."
         },
         {
-          title: "Serverless Form Integration & Delivery",
-          description: "Integrates the contact form with a serverless backend for request validation and transactional email delivery."
-        },
-        {
-          title: "Static Decoupled Deployment",
-          description: "Deploys the frontend as a static Next.js website while keeping backend functionality separate."
+          title: "SEO, Analytics & Edge Deployment",
+          description: "Deploys the Next.js frontend as a fast static edge site with structured metadata, Google Analytics integration, and decoupled serverless backend endpoints."
         }
       ],
       challenges: [
         {
-          title: "Building a Responsive, Consistent UI",
-          description: "Building a responsive, consistent user interface across desktop and mobile devices.",
-          tag: "Responsive UI"
+          title: "End-to-End Architecture & Decoupled Deployment",
+          description: "Delivered the full stack from Next.js static frontend generation to serverless Cloudflare Workers APIs and production DNS/edge deployment, keeping frontend performance fast and backend logic isolated.",
+          tag: "Frontend to Deployment"
         },
         {
-          title: "Organizing Website Content & Navigation",
-          description: "Organizing website content and navigation to make important information easy to discover.",
-          tag: "Information Design"
+          title: "Translating Consulting Strategy into Clear UX",
+          description: "Structured complex B2B diagnostic concepts—root constraints, 5 strategic pillars, and 2–4 week diagnostic engagements—into scannable, conversion-focused sections across desktop and mobile.",
+          tag: "Responsive UI & UX"
         },
         {
-          title: "Integrating Form with Serverless Backend",
-          description: "Integrating the contact form with a serverless backend for request validation and email delivery.",
-          tag: "Cloudflare Workers"
-        },
-        {
-          title: "Deploying as Static Next.js Site",
-          description: "Deploying the frontend as a static Next.js website while keeping backend functionality separate.",
-          tag: "Edge Architecture"
+          title: "Serverless Form Validation & Delivery",
+          description: "Built and integrated the contact workflow with Cloudflare Workers and Resend to handle request validation, spam/error handling, and reliable email delivery without maintaining a traditional server.",
+          tag: "Cloudflare Workers & Resend"
         }
       ],
-      architecture: "The application is built with Next.js, React, and TypeScript with Tailwind CSS for styling. The frontend is deployed as a static site, while backend request validation and email delivery are handled through serverless Cloudflare Workers and Resend.",
+      architecture: "Built end-to-end with Next.js, React, TypeScript, and Tailwind CSS for the frontend, paired with Cloudflare Workers and Resend for serverless backend validation and email delivery. The frontend is statically exported and deployed to the edge for low-latency global delivery.",
       categorizedTech: [
         {
-          category: "Frontend Stack",
+          category: "Frontend & UI",
           skills: ["Next.js", "React", "TypeScript", "Tailwind CSS"]
         },
         {
-          category: "Serverless & Delivery",
-          skills: ["Cloudflare Workers", "Resend"]
+          category: "Backend & Serverless",
+          skills: ["Cloudflare Workers", "Resend", "Form Validation"]
+        },
+        {
+          category: "Deployment & Analytics",
+          skills: ["Static Edge Deployment", "SEO Metadata", "Google Analytics"]
         }
       ],
       techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Cloudflare Workers", "Resend"],
-      outcomeAndLearnings: "The work delivered a responsive corporate web platform with structured user journeys, decoupled serverless form integrations, and clean static edge deployment.",
+      outcomeAndLearnings: "Successfully delivered a production B2B consulting platform from initial frontend design through serverless backend integration and live deployment, ensuring fast page loads, clear conversion paths, and dependable lead capture.",
       futureImprovements: [
-        "Usability testing and improving the clarity of calls to action.",
-        "Tracking conversion events with appropriate consent.",
-        "Testing different content structures."
+        "Usability testing and refining conversion calls to action.",
+        "Consent-aware conversion event tracking.",
+        "Expanding diagnostic interactive assessments."
+      ]
+    }
+  },
+  {
+    slug: "specifly-technologies",
+    title: "SPECIFLY TECHNOLOGIES",
+    subtitle: "CCTV, LAPTOPS & IT SOLUTIONS PLATFORM",
+    bgColor: "bg-gradient-to-br from-[#071e30] via-[#004c78] to-[#007cba]",
+    description: "Built end-to-end from frontend to backend to production deployment—a full-featured web platform for a Rajkot-based CCTV, security, laptop, and computer sales, installation, AMC, and dealer distribution business.",
+    tags: ["NEXT.JS", "TYPESCRIPT", "TAILWIND CSS", "FULL-STACK", "DEPLOYMENT"],
+    link: "https://speciflytechnologies.com/",
+    image: "/specifly.png",
+    caseStudy: {
+      projectType: "End-to-end commercial & distribution web platform",
+      platforms: "Web (Responsive & SEO-Optimized)",
+      categoryLabel: "IT HARDWARE & SECURITY",
+      statusLabel: "PRODUCTION · END-TO-END",
+      overview: "Specifly Technologies is a Rajkot-based supplier of CCTV systems, security devices, laptops, and computers—handling retail sales, commercial/residential installations, on-site & walk-in service, Annual Maintenance Contracts (AMC), and dealer distribution across Saurashtra. I built the platform end-to-end, covering UI/UX design, frontend development, backend enquiry/service workflows, SEO optimization, and production deployment.",
+      problem: "Specifly serves three distinct customer segments—homes and individuals, retailers/dealers/installers, and commercial project clients—across 24+ brands including EYESERA, FEDUS D2C, and CP Plus. They needed a unified digital presence that clearly routes each audience to the right products, site survey bookings, or trade enquiries.",
+      goals: [
+        "Deliver the complete project end-to-end: frontend UI, backend enquiry handling, and live production deployment.",
+        "Organize offerings into clear sections: Security & CCTV, Laptops & PCs, Projects, Service & AMC, and Dealers.",
+        "Showcase key product lines and partner brands (EYESERA, FEDUS D2C, CP Plus, Dell, HP, Lenovo, MSI, and more).",
+        "Streamline customer conversion via site survey booking, WhatsApp integration, and direct enquiry forms.",
+        "Implement local SEO, OpenGraph metadata, web manifest, and fast image optimization for production."
+      ],
+      coreFeatures: [
+        {
+          title: "Segmented Service & Product Architecture",
+          description: "Dedicated navigation and sections for Security & CCTV, Laptops & PCs, Installation & Projects, Service & AMC, and Dealers—tailored to retail buyers, resellers, and project clients."
+        },
+        {
+          title: "Brand & Product Showcase",
+          description: "Highlights 24+ supported brands with an interactive brand marquee and product previews across surveillance cameras, PoE switches, laptops, desktops, and storage."
+        },
+        {
+          title: "Site Survey & Enquiry Workflows",
+          description: "Supports a 4-step service flow (Enquiry → Plan & Quote → Supply & Install → After-Sales Support) with site survey booking, WhatsApp quick-connect, and backend form handling."
+        },
+        {
+          title: "Local SEO & Production Deployment",
+          description: "Configured canonical URLs, OpenGraph/Twitter cards, web app manifest, responsive image loading, and full production deployment for regional search visibility in Rajkot and Saurashtra."
+        }
+      ],
+      challenges: [
+        {
+          title: "End-to-End Ownership from Design to Deployment",
+          description: "Handled every layer of the build—frontend component architecture, backend enquiry/form processing, domain/SSL setup, and production deployment—ensuring a cohesive and maintainable live site.",
+          tag: "Full-Stack Delivery"
+        },
+        {
+          title: "Serving Multiple Customer Personas Clearly",
+          description: "Structured the information hierarchy so homeowners, B2B project builders, and trade dealers can each immediately find relevant rates, services, and contact actions without clutter.",
+          tag: "Information Architecture"
+        },
+        {
+          title: "Performance with Rich Product & Brand Media",
+          description: "Optimized responsive product imagery, brand logos, and preloaded hero assets with Next.js Image optimization to keep page loads fast on mobile networks.",
+          tag: "Performance & SEO"
+        }
+      ],
+      architecture: "Built end-to-end using Next.js, React, TypeScript, and Tailwind CSS with Next.js Image optimization, structured SEO metadata, and backend enquiry handling. Deployed to production with full SSL, manifest, and OpenGraph configuration.",
+      categorizedTech: [
+        {
+          category: "Frontend & UI",
+          skills: ["Next.js", "React", "TypeScript", "Tailwind CSS"]
+        },
+        {
+          category: "Backend & Integrations",
+          skills: ["Form & Enquiry Handling", "WhatsApp & Call CTAs", "API Routes"]
+        },
+        {
+          category: "SEO & Deployment",
+          skills: ["Production Deployment", "Local SEO", "OpenGraph & Manifest", "Next/Image Optimization"]
+        }
+      ],
+      techStack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "API Routes", "SEO & OpenGraph", "Production Deployment"],
+      outcomeAndLearnings: "Delivered a live, production-ready web platform for Specifly Technologies from scratch—unifying retail, dealer distribution, and commercial CCTV/IT project workflows under a fast, SEO-friendly interface.",
+      futureImprovements: [
+        "Adding an interactive product catalog filter for dealers and retail customers.",
+        "Integrating automated AMC renewal reminders and service ticket tracking."
       ]
     }
   },
@@ -533,6 +612,7 @@ export const projectsData: Project[] = [
     description: "TattvaDraw is an AI-powered visual creation tool designed to help people turn rough sketches and image inputs into clean 2D visuals, combining an interactive canvas with Google's Gemini API.",
     tags: ["TLDRAW", "GEMINI API", "NEXT.JS", "AI"],
     link: "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7334898282994753537",
+    embedUrl: "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7334898282994753537?compact=1",
     image: "/tattwadraw_presentation.jpg",
     caseStudy: {
       categoryLabel: "AI-POWERED VISUAL CREATION",
@@ -615,6 +695,8 @@ export function getProjectBySlug(slug: string): Project | undefined {
       p.slug === normalizedSlug ||
       (normalizedSlug === "technofuzn" && p.slug === "technofuzn-web") ||
       (normalizedSlug === "crossingflow" && p.slug === "crossing-flow") ||
+      ((normalizedSlug === "specifly" || normalizedSlug === "speciflytechnologies") &&
+        p.slug === "specifly-technologies") ||
       (normalizedSlug === "tattwa-draw" && p.slug === "tattwadraw")
   );
 }

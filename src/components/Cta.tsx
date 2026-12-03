@@ -8,7 +8,7 @@ export function Cta() {
   const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${email}`;
 
   return (
-    <section id="contact" className="relative py-32 md:py-48 px-6 md:px-12 w-full overflow-hidden flex flex-col items-center justify-center min-h-[70vh]">
+    <section id="contact" className="relative py-32 md:py-48 lg:py-16 px-6 md:px-12 w-full overflow-hidden flex flex-col items-center justify-center min-h-[70vh] lg:min-h-[85vh]">
       
       {/* Subtle Glow Behind Text to match the reference image */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80vw] h-[80vw] max-w-[800px] max-h-[800px] bg-[radial-gradient(circle,rgba(220,245,164,0.4)_0%,transparent_60%)] opacity-80 blur-3xl z-0 pointer-events-none"></div>
@@ -18,7 +18,7 @@ export function Cta() {
           Have a project, role or idea?
         </p>
         
-        <h2 className="text-[2.8rem] sm:text-[5rem] md:text-[7rem] lg:text-[9rem] font-medium leading-[0.95] tracking-tighter text-primary mb-12 flex flex-col items-center">
+        <h2 className="text-[2.8rem] sm:text-[clamp(3.25rem,10vw,5rem)] md:text-[clamp(4rem,10.5vw,7rem)] lg:text-[clamp(4.25rem,min(13vh,10.5vw),9rem)] font-medium leading-[0.95] tracking-tighter text-primary mb-12 lg:mb-[min(3rem,5vh)] flex flex-col items-center">
           <span>LET'S MAKE</span>
           <span className="flex flex-col sm:flex-row items-center sm:items-baseline gap-0 sm:gap-4 md:gap-8">
             SOMETHING <span className="font-serif italic lowercase tracking-normal sm:-ml-2 md:-ml-4">great.</span>

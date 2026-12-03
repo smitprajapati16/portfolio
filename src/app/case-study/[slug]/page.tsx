@@ -32,6 +32,17 @@ export async function generateMetadata({ params }: CaseStudyPageProps): Promise<
   };
 }
 
+function getDisplayDomain(link: string | undefined, slug: string): string {
+  if (!link || link === "#" || slug === "hrms" || slug === "tattwadraw") {
+    return slug;
+  }
+  try {
+    return new URL(link).hostname.replace(/^www\./, "");
+  } catch {
+    return slug;
+  }
+}
+
 export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
@@ -122,7 +133,11 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
 
                 {/* Action Links */}
                 <div className="flex flex-wrap items-center gap-3 pt-2">
-                  {project.link && project.link !== "#" ? (
+                  {project.embedUrl ? (
+                    <span className="bg-black/[0.04] text-secondary border border-black/[0.08] px-5 py-2.5 rounded-full text-xs font-mono font-semibold tracking-wider uppercase">
+                      Embedded Video Demo
+                    </span>
+                  ) : project.link && project.link !== "#" ? (
                     <a
                       href={project.link}
                       target="_blank"
@@ -149,7 +164,7 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
 
               {/* Right Column: Studio Mockup Representation */}
               <div className="lg:col-span-6 w-full">
-                {project.image ? (
+                {project.embedUrl || project.image ? (
                   <div className="relative rounded-2xl sm:rounded-[1.75rem] bg-[#f5f5f7] border border-black/[0.08] shadow-[0_12px_40px_rgba(0,0,0,0.06)] overflow-hidden group">
                     {/* Window Title Bar */}
                     <div className="h-8 border-b border-black/[0.06] bg-white flex items-center justify-between px-3.5">
@@ -159,20 +174,32 @@ export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
                         <div className="w-2 h-2 rounded-full bg-[#27c93f]"></div>
                       </div>
                       <span className="text-[10px] font-mono text-secondary/60 tracking-wider">
-                        {project.slug}.studio
+                        {getDisplayDomain(project.link, project.slug)}
                       </span>
                       <div className="w-8"></div>
                     </div>
 
                     {/* Mockup Surface */}
-                    <div className="relative w-full aspect-[16/10] bg-white overflow-hidden">
-                      <img
-                        src={project.image}
-                        alt={`${project.title} interface preview`}
-                        className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]"
-                        loading="eager"
-                      />
-                    </div>
+                    {project.embedUrl ? (
+                      <div className="relative w-full aspect-[16/10] bg-white overflow-hidden">
+                        <iframe
+                          src={project.embedUrl}
+                          title={`${project.title} embedded demo`}
+                          className="w-full h-full border-0"
+                          allowFullScreen
+                          loading="lazy"
+                        />
+                      </div>
+                    ) : (
+                      <div className="relative w-full aspect-[16/10] bg-white overflow-hidden">
+                        <img
+                          src={project.image}
+                          alt={`${project.title} interface preview`}
+                          className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.02]"
+                          loading="eager"
+                        />
+                      </div>
+                    )}
                   </div>
                 ) : (
                   <div className="w-full aspect-[16/10] rounded-2xl bg-black/[0.02] border border-black/[0.06] flex items-center justify-center">

@@ -32,16 +32,16 @@ const experiences = [
     skills: ["NEXT.JS", "REACT NATIVE", "NODE.JS", "PRISMA", "POSTGRESQL", "MONGODB", "TAILWIND CSS"]
   },
   {
-    id: "independent",
-    company: "Independent Projects",
+    id: "freelance",
+    company: "Freelance Projects",
     date: "2024 – Present",
     title: "Full Stack Developer",
+    location: "End-to-End Client Delivery",
     bullets: [
-      "Architected and developed various full-stack applications focusing on performance, scalability, and seamless user experiences.",
-      "Implemented complex frontend interfaces using React, Next.js, and Tailwind CSS, prioritizing responsive design and accessibility.",
-      "Built robust backend architectures using Node.js and PostgreSQL to support heavy data processing and real-time features."
+      "Crossing Flow: Built an end-to-end B2B marketing consulting platform from frontend to backend to edge deployment using Next.js, React.js, TypeScript, and Tailwind CSS. Implemented the 3-phase diagnostic methodology, 5 strategic growth pillars, reusable multi-page UI, SEO metadata, analytics, and a serverless Cloudflare Workers + Resend consultation workflow.",
+      "Specifly Technologies: Delivered an end-to-end web platform from frontend to backend to production deployment for a Rajkot-based CCTV, security, laptop, and computer sales, installation, AMC, and dealer distribution business. Built product and service showcases, partner brand marquees, site survey and WhatsApp enquiry workflows, local SEO, OpenGraph metadata, and Next.js image optimization."
     ],
-    skills: ["REACT", "TAILWIND", "NODE.JS", "POSTGRESQL", "TYPESCRIPT"]
+    skills: ["NEXT.JS", "REACT", "TYPESCRIPT", "TAILWIND CSS", "CLOUDFLARE WORKERS", "RESEND", "SEO", "DEPLOYMENT"]
   }
 ];
 
@@ -50,7 +50,7 @@ export function Experience() {
   const activeExp = experiences.find(e => e.id === activeTab) || experiences[0];
 
   return (
-    <section id="experience" className="bg-[#111215] w-full py-16 md:py-20 px-6 md:px-12 relative overflow-hidden">
+    <section id="experience" className="bg-[#111215] w-full py-16 md:py-20 lg:py-12 lg:min-h-screen lg:flex lg:items-center px-6 md:px-12 relative overflow-hidden">
       {/* Background glow effects matching the image */}
       <div className="absolute top-0 left-0 w-[40rem] h-[40rem] bg-blue-900/20 rounded-full blur-[120px] pointer-events-none"></div>
       <div className="absolute bottom-0 right-0 w-[40rem] h-[40rem] bg-yellow-600/10 rounded-full blur-[120px] pointer-events-none"></div>
@@ -94,15 +94,15 @@ export function Experience() {
         </div>
 
         {/* Right Column - Details */}
-        <div className="w-full md:w-2/3 flex flex-col pb-12 pt-4 md:pt-[4.5rem]">
+        <div className="w-full md:w-2/3 flex flex-col pb-12 lg:pb-4 pt-4 md:pt-[4.5rem] lg:pt-8">
           <h3 className="text-2xl md:text-3xl font-bold text-white mb-2 tracking-tight">
             {activeExp.title}
           </h3>
-          <p className="text-white/60 text-sm md:text-base mb-12 font-medium">
+          <p className="text-white/60 text-sm md:text-base mb-12 lg:mb-[min(3rem,4vh)] font-medium">
             {activeExp.location}
           </p>
 
-          <ul className="flex flex-col gap-6 mb-16">
+          <ul className="flex flex-col gap-6 lg:gap-4 mb-16 lg:mb-[min(4rem,5vh)]">
             {activeExp.bullets.map((bullet, idx) => (
               <li key={idx} className="flex items-start gap-4 text-white/80 leading-relaxed text-sm md:text-[15px]">
                 <span className="text-white/40 mt-1 shrink-0">&rarr;</span>
