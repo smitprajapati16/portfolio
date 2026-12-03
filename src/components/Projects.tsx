@@ -63,21 +63,17 @@ export function Projects() {
   };
 
   return (
-    <section id="work" className="bg-[#0a0a0a] w-full min-h-[calc(100vh-5rem)] flex flex-col justify-center overflow-hidden border-y border-white/10 py-6 md:py-8">
+    <section id="work" className="bg-[#0a0a0a] w-full min-h-[calc(100vh-5rem)] flex flex-col justify-center overflow-hidden border-y border-white/10 pt-3 pb-6 md:pt-4 md:pb-8">
       <div className="w-full max-w-[100rem] mx-auto relative z-10 px-4 md:px-12 flex flex-col items-center justify-center my-auto">
         
-        <div className="text-center w-full mx-auto mb-3 md:mb-5 px-4 shrink-0">
-          <p className="text-[10px] font-bold tracking-[0.2em] text-white/50 uppercase mb-1.5">Selected Work</p>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-medium tracking-tight mb-1.5 text-white leading-tight whitespace-nowrap">
+        <div className="text-center w-full mx-auto mb-5 md:mb-8 px-4 shrink-0">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-medium tracking-tight text-white leading-tight whitespace-nowrap">
             Work that makes the case.
           </h2>
-          <p className="text-white/60 text-xs sm:text-sm md:text-base max-w-2xl mx-auto whitespace-normal">
-            Each project highlights the engineering problems solved rather than just listing the technologies used.
-          </p>
         </div>
         
         {/* 3D Carousel Container */}
-        <div className="relative w-full max-w-7xl mx-auto flex items-center justify-center [perspective:2000px] h-[400px] sm:h-[450px] md:h-[490px] lg:h-[min(520px,58vh)]">
+        <div className="relative w-full max-w-7xl mx-auto flex items-center justify-center [perspective:2000px] h-[400px] sm:h-[450px] md:h-[490px] lg:h-[520px]">
           {projects.map((project, idx) => {
             const style = getCardStyle(idx);
             

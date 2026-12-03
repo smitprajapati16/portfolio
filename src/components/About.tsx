@@ -63,11 +63,6 @@ export function About() {
               <span className="text-[8px] md:text-xs font-bold text-primary tracking-wide">Available for projects</span>
             </div>
 
-            <div className="absolute bottom-32 -left-2 md:-left-8 px-3 md:px-6 py-2 md:py-4 rounded-xl md:rounded-2xl bg-white/70 backdrop-blur-xl border border-white shadow-[0_8px_30px_rgba(0,0,0,0.12)] flex items-center gap-2 md:gap-3 z-20 hover:-translate-y-1 transition-transform cursor-default scale-90 md:scale-100 origin-bottom-left">
-              <span className="w-1.5 h-1.5 md:w-2.5 md:h-2.5 rounded-full bg-blue-500"></span>
-              <span className="text-[8px] md:text-xs font-bold text-primary tracking-wide">1+ yr production experience</span>
-            </div>
-
             <div className="absolute bottom-10 -right-4 md:-right-8 px-3 md:px-6 py-2 md:py-4 rounded-xl md:rounded-2xl bg-white/70 backdrop-blur-xl border border-white shadow-[0_8px_30px_rgba(0,0,0,0.12)] flex items-center gap-2 md:gap-3 z-20 hover:-translate-y-1 transition-transform cursor-default scale-90 md:scale-100 origin-bottom-right">
               <span className="text-[8px] md:text-xs font-bold text-primary tracking-wide">Frontend • Backend • AI</span>
               <span className="w-1.5 h-1.5 md:w-2.5 md:h-2.5 rounded-full bg-orange-500"></span>

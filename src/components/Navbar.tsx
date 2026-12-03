@@ -47,8 +47,9 @@ export function Navbar() {
   };
 
   return (
-    <header className="fixed top-0 left-0 w-full z-50 py-5 px-6 md:px-12 flex items-center justify-between bg-[#fdfdfd]/90 backdrop-blur-md border-b border-black/5">
-      <Link href="/" onClick={() => setActiveHash("")} className="text-xl tracking-tight text-primary flex items-baseline cursor-pointer">
+    <header className="fixed top-0 left-0 w-full z-50 py-5 bg-[#fdfdfd]/90 backdrop-blur-md border-b border-black/5">
+      <div className="max-w-[90rem] mx-auto px-6 md:px-12 w-full flex items-center justify-between">
+        <Link href="/" onClick={() => setActiveHash("")} className="text-xl tracking-tight text-primary flex items-baseline cursor-pointer">
         <span className="font-bold">smit</span>
         <span className="text-secondary font-semibold">.dev</span>
       </Link>
@@ -71,6 +72,7 @@ export function Navbar() {
         >
           {isMobileMenuOpen ? <X size={28} className="pointer-events-none" /> : <Menu size={28} className="pointer-events-none" />}
         </button>
+        </div>
       </div>
 
       {/* Mobile Menu Dropdown */}

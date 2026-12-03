@@ -2,8 +2,8 @@ import { GithubIcon, LinkedinIcon } from './icons';
 
 export function Footer() {
   return (
-    <footer className="py-12 px-6 md:px-12 border-t border-black/10 relative z-10 bg-white/30 backdrop-blur-lg">
-      <div className="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+    <footer className="py-12 border-t border-black/10 relative z-10 bg-white/30 backdrop-blur-lg">
+      <div className="max-w-[90rem] mx-auto px-6 md:px-12 flex flex-col md:flex-row justify-between items-center gap-6">
         <div className="text-center md:text-left">
           <h2 className="text-2xl font-bold tracking-tight text-primary mb-2">
             smit<span className="text-secondary font-medium">.dev</span>
@@ -25,8 +25,10 @@ export function Footer() {
         </div>
       </div>
       
-      <div className="max-w-6xl mx-auto mt-12 pt-6 border-t border-black/5 flex flex-col md:flex-row justify-between items-center text-xs text-secondary font-medium">
-        <p>&copy; {new Date().getFullYear()} Smit Prajapati. All rights reserved.</p>
+      <div className="max-w-[90rem] mx-auto px-6 md:px-12 mt-12">
+        <div className="pt-6 border-t border-black/5 flex flex-col md:flex-row justify-between items-center text-xs text-secondary font-medium">
+          <p>&copy; {new Date().getFullYear()} Smit Prajapati. All rights reserved.</p>
+        </div>
       </div>
     </footer>
   );
